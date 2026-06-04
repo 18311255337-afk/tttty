@@ -25,6 +25,12 @@ public class Unit : MonoBehaviour
     private TextMesh statusLabel;
     private GameObject selectionRing;
     private GameObject generalMarker;
+    private SpriteRenderer healthBarBackRenderer;
+    private SpriteRenderer healthBarFillRenderer;
+    private SpriteRenderer factionIconRenderer;
+    private SpriteRenderer generalPortraitRenderer;
+
+    private const float HealthBarWidth = 0.54f;
 
     // Units use AI-generated models when available and keep code-generated fallbacks.
     public void Initialize(UnitType unitType, Faction faction, Vector2Int gridPosition, GridManager grid)
@@ -40,7 +46,7 @@ public class Unit : MonoBehaviour
 
         CreateVisuals();
         SetGridPosition(gridPosition);
-        RefreshStatusLabel();
+        RefreshStatusVisuals();
     }
 
     public void SetGridPosition(Vector2Int gridPosition)
@@ -66,7 +72,7 @@ public class Unit : MonoBehaviour
     public void TakeDamage(int damage)
     {
         CurrentHP = Mathf.Max(0, CurrentHP - damage);
-        RefreshStatusLabel();
+        RefreshStatusVisuals();
     }
 
     public void AssignGeneral(GeneralDefinition general)
@@ -81,7 +87,7 @@ public class Unit : MonoBehaviour
             generalMarker.SetActive(AssignedGeneral != null);
         }
 
-        RefreshStatusLabel();
+        RefreshStatusVisuals();
     }
 
     public string GetDisplayName()
@@ -157,19 +163,21 @@ public class Unit : MonoBehaviour
         CreateSelectionRing();
         CreateUnitModel();
         CreateGeneralMarker();
-        CreateStatusPlate();
+        CreateGeneralPortraitOverlay();
+        CreateFactionIcon();
+        CreateHealthBar();
 
-        GameObject labelObject = new GameObject("Unit Status Label");
+        GameObject labelObject = new GameObject("Unit Type Label");
         labelObject.transform.SetParent(transform);
-        labelObject.transform.localPosition = new Vector3(0f, 0.5f, -0.05f);
+        labelObject.transform.localPosition = new Vector3(0.14f, -0.64f, -0.08f);
         labelObject.transform.localScale = Vector3.one;
 
         statusLabel = labelObject.AddComponent<TextMesh>();
         statusLabel.font = PrototypeFonts.Chinese;
         statusLabel.anchor = TextAnchor.MiddleCenter;
         statusLabel.alignment = TextAlignment.Center;
-        statusLabel.characterSize = 0.075f;
-        statusLabel.fontSize = 72;
+        statusLabel.characterSize = 0.052f;
+        statusLabel.fontSize = 52;
         statusLabel.color = Color.white;
 
         MeshRenderer labelRenderer = labelObject.GetComponent<MeshRenderer>();
@@ -224,19 +232,52 @@ public class Unit : MonoBehaviour
         generalMarker.SetActive(false);
     }
 
-    private void CreateStatusPlate()
+    private void CreateFactionIcon()
     {
-        GameObject plateObject = new GameObject("Unit Status Plate");
-        plateObject.transform.SetParent(transform);
-        plateObject.transform.localPosition = new Vector3(0f, 0.5f, -0.045f);
-        plateObject.transform.localScale = new Vector3(0.58f, 0.17f, 1f);
+        GameObject iconObject = new GameObject("Faction Icon");
+        iconObject.transform.SetParent(transform);
+        iconObject.transform.localPosition = new Vector3(-0.32f, -0.52f, -0.08f);
+        iconObject.transform.localScale = new Vector3(0.54f, 0.54f, 1f);
 
-        SpriteRenderer plateRenderer = plateObject.AddComponent<SpriteRenderer>();
-        plateRenderer.sprite = PrototypeSprites.Square;
-        plateRenderer.color = Faction == Faction.German
-            ? new Color(0.08f, 0.10f, 0.11f, 0.94f)
-            : new Color(0.25f, 0.06f, 0.07f, 0.94f);
-        plateRenderer.sortingOrder = 19;
+        factionIconRenderer = iconObject.AddComponent<SpriteRenderer>();
+        factionIconRenderer.sprite = LoadResourceSprite(Faction == Faction.German ? "UI/german_cross" : "UI/poland_shield");
+        factionIconRenderer.color = Color.white;
+        factionIconRenderer.sortingOrder = 23;
+    }
+
+    private void CreateHealthBar()
+    {
+        GameObject backObject = new GameObject("Health Bar Back");
+        backObject.transform.SetParent(transform);
+        backObject.transform.localPosition = new Vector3(0.09f, -0.52f, -0.075f);
+        backObject.transform.localScale = new Vector3(HealthBarWidth + 0.04f, 0.105f, 1f);
+
+        healthBarBackRenderer = backObject.AddComponent<SpriteRenderer>();
+        healthBarBackRenderer.sprite = PrototypeSprites.Square;
+        healthBarBackRenderer.color = new Color(0.025f, 0.028f, 0.03f, 0.92f);
+        healthBarBackRenderer.sortingOrder = 21;
+
+        GameObject fillObject = new GameObject("Health Bar Fill");
+        fillObject.transform.SetParent(transform);
+        fillObject.transform.localScale = new Vector3(HealthBarWidth, 0.062f, 1f);
+
+        healthBarFillRenderer = fillObject.AddComponent<SpriteRenderer>();
+        healthBarFillRenderer.sprite = PrototypeSprites.Square;
+        healthBarFillRenderer.color = Color.green;
+        healthBarFillRenderer.sortingOrder = 22;
+    }
+
+    private void CreateGeneralPortraitOverlay()
+    {
+        GameObject portraitObject = new GameObject("Assigned General Portrait Overlay");
+        portraitObject.transform.SetParent(transform);
+        portraitObject.transform.localPosition = new Vector3(0f, 0.68f, -0.07f);
+        portraitObject.transform.localScale = new Vector3(0.32f, 0.32f, 1f);
+
+        generalPortraitRenderer = portraitObject.AddComponent<SpriteRenderer>();
+        generalPortraitRenderer.color = new Color(1f, 1f, 1f, 0.48f);
+        generalPortraitRenderer.sortingOrder = 18;
+        portraitObject.SetActive(false);
     }
 
     private void CreateUnitModel()
@@ -367,20 +408,83 @@ public class Unit : MonoBehaviour
         return new Color(0.27f, 0.17f, 0.12f);
     }
 
-    private void RefreshStatusLabel()
+    private void RefreshStatusVisuals()
     {
-        if (statusLabel == null)
+        if (statusLabel != null)
         {
-            return;
+            statusLabel.text = GetShortCode();
         }
 
-        statusLabel.text = GetShortCode() + " " + CurrentHP;
+        float healthRatio = MaxHP > 0 ? Mathf.Clamp01(CurrentHP / (float)MaxHP) : 0f;
+        if (healthBarFillRenderer != null)
+        {
+            float fillWidth = HealthBarWidth * healthRatio;
+            Transform fillTransform = healthBarFillRenderer.transform;
+            fillTransform.localScale = new Vector3(fillWidth, 0.062f, 1f);
+            fillTransform.localPosition = new Vector3(0.09f - HealthBarWidth * 0.5f + fillWidth * 0.5f, -0.52f, -0.085f);
+            healthBarFillRenderer.color = GetHealthColor(healthRatio);
+        }
+
+        if (generalPortraitRenderer != null)
+        {
+            if (AssignedGeneral != null)
+            {
+                generalPortraitRenderer.sprite = LoadResourceSprite(AssignedGeneral.PortraitResource);
+                generalPortraitRenderer.gameObject.SetActive(generalPortraitRenderer.sprite != null);
+            }
+            else
+            {
+                generalPortraitRenderer.gameObject.SetActive(false);
+            }
+        }
     }
 
     private void RecalculateDerivedStats()
     {
         MaxHP = BaseMaxHP + (AssignedGeneral != null ? AssignedGeneral.HPBonus : 0);
         Attack = BaseAttack + (AssignedGeneral != null ? AssignedGeneral.AttackBonus : 0);
+    }
+
+    private Color GetHealthColor(float healthRatio)
+    {
+        Color red = new Color(0.86f, 0.08f, 0.05f, 0.95f);
+        Color yellow = new Color(0.95f, 0.72f, 0.12f, 0.95f);
+        Color green = new Color(0.20f, 0.82f, 0.24f, 0.95f);
+
+        if (healthRatio < 0.5f)
+        {
+            return Color.Lerp(red, yellow, healthRatio * 2f);
+        }
+
+        return Color.Lerp(yellow, green, (healthRatio - 0.5f) * 2f);
+    }
+
+    private Sprite LoadResourceSprite(string resourcePath)
+    {
+        if (string.IsNullOrEmpty(resourcePath))
+        {
+            return null;
+        }
+
+        Sprite sprite = Resources.Load<Sprite>(resourcePath);
+        if (sprite != null)
+        {
+            return sprite;
+        }
+
+        Texture2D texture = Resources.Load<Texture2D>(resourcePath);
+        if (texture == null)
+        {
+            return null;
+        }
+
+        float pixelsPerUnit = Mathf.Max(texture.width, texture.height);
+        return Sprite.Create(
+            texture,
+            new Rect(0f, 0f, texture.width, texture.height),
+            new Vector2(0.5f, 0.5f),
+            pixelsPerUnit
+        );
     }
 
     private Sprite LoadGeneratedSprite()

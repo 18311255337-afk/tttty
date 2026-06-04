@@ -403,7 +403,12 @@ public class GridManager : MonoBehaviour
 
     private void CreateHistoricalMapBackground()
     {
-        Sprite mapSprite = LoadResourceSprite("Maps/poland_1939_battlefield");
+        Sprite mapSprite = LoadResourceSprite("Maps/poland_1939_battlefield_v2");
+        if (mapSprite == null)
+        {
+            mapSprite = LoadResourceSprite("Maps/poland_1939_battlefield");
+        }
+
         if (mapSprite == null)
         {
             Debug.LogWarning("Historical map background was not found. Logical terrain will still work.");

@@ -22,11 +22,13 @@ public class UnitManager : MonoBehaviour
         SpawnUnit(UnitType.Infantry, Faction.German, new Vector2Int(0, 7));
         SpawnUnit(UnitType.Tank, Faction.German, new Vector2Int(1, 6));
         SpawnUnit(UnitType.Motorized, Faction.German, new Vector2Int(1, 8));
+        SpawnUnit(UnitType.Motorized, Faction.German, new Vector2Int(2, 5));
         SpawnUnit(UnitType.Artillery, Faction.German, new Vector2Int(0, 4));
         SpawnUnit(UnitType.Recon, Faction.German, new Vector2Int(1, 9));
 
         SpawnUnit(UnitType.Infantry, Faction.German, new Vector2Int(9, 10));
         SpawnUnit(UnitType.Tank, Faction.German, new Vector2Int(11, 10));
+        SpawnUnit(UnitType.Infantry, Faction.German, new Vector2Int(12, 10));
         SpawnUnit(UnitType.Motorized, Faction.German, new Vector2Int(13, 10));
         SpawnUnit(UnitType.Artillery, Faction.German, new Vector2Int(10, 9));
         SpawnUnit(UnitType.Recon, Faction.German, new Vector2Int(14, 9));

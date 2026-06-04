@@ -95,23 +95,36 @@ public class AIController : MonoBehaviour
         {
             if (tile.IsCity)
             {
-                score += tile.CityName == "Warsaw" ? 90f : 28f;
+                score += tile.CityName == "Warsaw" ? 125f : 42f;
             }
             else if (tile.TerrainType == TerrainType.Forest || tile.TerrainType == TerrainType.Hill)
             {
-                score += 12f;
+                score += 16f;
+            }
+
+            if (unit.CurrentHP < unit.MaxHP * 0.42f
+                && (tile.IsCity || tile.TerrainType == TerrainType.Forest || tile.TerrainType == TerrainType.Hill))
+            {
+                score += 28f;
             }
         }
 
         if (currentTile != null && currentTile.IsCity && position != unit.GridPosition)
         {
-            score -= currentTile.CityName == "Warsaw" ? 70f : 18f;
+            score -= currentTile.CityName == "Warsaw" ? 120f : 34f;
         }
 
         Unit attackTarget = FindBestAttackTarget(unit, position);
         if (attackTarget != null)
         {
             score += 150f + ScoreAttackTarget(unit, attackTarget);
+
+            int attackDistance = pathfinding.GetHexDistance(position, attackTarget.GridPosition);
+            if (unit.UnitType == UnitType.Artillery)
+            {
+                score += attackDistance == unit.AttackRange ? 18f : 0f;
+                score -= attackDistance <= 1 ? 28f : 0f;
+            }
         }
 
         Unit nearestEnemy = FindNearestEnemy(unit, position);
@@ -121,7 +134,15 @@ public class AIController : MonoBehaviour
             score -= distance * 7f;
         }
 
-        score -= CountEnemyThreats(unit, position) * 16f;
+        Unit nearestTank = FindNearestEnemyOfType(unit, position, UnitType.Tank);
+        if (nearestTank != null && unit.UnitType == UnitType.AntiTank)
+        {
+            int tankDistance = pathfinding.GetHexDistance(position, nearestTank.GridPosition);
+            score += Mathf.Max(0, 7 - tankDistance) * 12f;
+        }
+
+        int threats = CountEnemyThreats(unit, position);
+        score -= threats * (unit.CurrentHP < unit.MaxHP * 0.42f ? 24f : 16f);
         return score;
     }
 
@@ -150,17 +171,21 @@ public class AIController : MonoBehaviour
         float score = 0f;
         if (target.CurrentHP <= combatSystem.CalculateDamage(attacker, target))
         {
-            score += 180f;
+            score += 210f;
         }
 
-        score += (1f - target.CurrentHP / (float)target.MaxHP) * 55f;
+        score += (1f - target.CurrentHP / (float)target.MaxHP) * 75f;
 
         if (target.AssignedGeneral != null)
         {
-            score += 35f;
+            score += 55f;
         }
 
-        if (target.UnitType == UnitType.Artillery || target.UnitType == UnitType.AntiTank)
+        if (attacker.UnitType == UnitType.AntiTank && target.UnitType == UnitType.Tank)
+        {
+            score += 62f;
+        }
+        else if (target.UnitType == UnitType.Artillery || target.UnitType == UnitType.AntiTank)
         {
             score += 22f;
         }
@@ -198,6 +223,31 @@ public class AIController : MonoBehaviour
         return nearestEnemy;
     }
 
+    private Unit FindNearestEnemyOfType(Unit unit, Vector2Int fromPosition, UnitType unitType)
+    {
+        List<Unit> enemies = unitManager.GetEnemies(unit.Faction);
+        Unit nearestEnemy = null;
+        int bestDistance = int.MaxValue;
+
+        for (int i = 0; i < enemies.Count; i++)
+        {
+            Unit enemy = enemies[i];
+            if (enemy.UnitType != unitType)
+            {
+                continue;
+            }
+
+            int distance = pathfinding.GetHexDistance(fromPosition, enemy.GridPosition);
+            if (distance < bestDistance)
+            {
+                bestDistance = distance;
+                nearestEnemy = enemy;
+            }
+        }
+
+        return nearestEnemy;
+    }
+
     private int CountEnemyThreats(Unit unit, Vector2Int position)
     {
         int threats = 0;
@@ -221,9 +271,34 @@ public class AIController : MonoBehaviour
             Tile tileA = gridManager.GetTile(a.GridPosition);
             Tile tileB = gridManager.GetTile(b.GridPosition);
 
-            int priorityA = tileA != null && tileA.IsCity ? 1 : 0;
-            int priorityB = tileB != null && tileB.IsCity ? 1 : 0;
+            int priorityA = GetDefensePriority(a, tileA);
+            int priorityB = GetDefensePriority(b, tileB);
             return priorityB.CompareTo(priorityA);
         });
+    }
+
+    private int GetDefensePriority(Unit unit, Tile tile)
+    {
+        int priority = 0;
+        if (tile != null && tile.IsCity)
+        {
+            priority += tile.CityName == "Warsaw" ? 100 : 40;
+        }
+
+        if (unit.UnitType == UnitType.Artillery)
+        {
+            priority += 18;
+        }
+        else if (unit.UnitType == UnitType.AntiTank)
+        {
+            priority += 16;
+        }
+
+        if (unit.AssignedGeneral != null)
+        {
+            priority += 20;
+        }
+
+        return priority;
     }
 }

@@ -51,6 +51,7 @@ public class GameManager : MonoBehaviour
         uiManager.Initialize(this, generalManager);
 
         unitManager.SpawnInitialUnits();
+        generalManager.AutoDeployPolandGenerals(unitManager);
         StartPlayerTurn();
     }
 

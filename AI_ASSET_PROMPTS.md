@@ -26,21 +26,21 @@
 1939 年波兰军队单位，顶视角，精致手绘 2D 二战钢铁战棋棋子，橄榄绿、卡其色与棕色配色，加入克制的白色和暗红色识别线，但不要绘制旗帜或标志。主体完整、轮廓清晰，适合 Unity 六边形地图。纯色 #ff00ff 抠图背景，无阴影、无文字、无水印、无政治标志、无极端主义符号。
 ```
 
-## 完整地图地表质感提示词
+## V7 连续历史地图提示词
 
 ```text
-一张完整连续的 1939 波兰战役顶视角战场地图，用于 Unity 2D 六边形战棋的底图。北部包含波罗的海海岸，中部为波兰平原与农田，分布温带森林、南部低山、自然河流、泥土道路和 1930 年代中欧城市群。画面为克制的二战钢铁策略游戏风格，使用自然低饱和绿、橄榄色、冷蓝水面和灰褐城市。不要六边形、网格、地块边界、文字、旗帜、标志、政治符号、极端主义符号、单位、UI 或水印。
+Create a detailed continuous top-down illustrated strategy game battlefield map of Poland in 1939 for a neutral historical war game prototype. Show the outline of interwar Poland, Baltic coast, Danzig/Gdansk area, western corridor, East Prussia direction, Silesia and Carpathian south, Vistula river, Bug river, Narew river, Bzura river, major roads and rail-like routes, forests, hills, plains, and city markers. No flags, no swastikas, no political symbols, no portraits, no propaganda, no readable text required, no watermark. Style: painterly 2D steel strategy map, muted greens, browns, grey-blue rivers, parchment texture with dark metal tactical overlay, clean readable geography, single seamless image, 2048 by 1068 composition.
 ```
 
-AI 只用于提供低对比度地表质感。最终交付地图不是 AI 自由生成的地理图，而是按 1939 年波兰第二共和国的相对边界、主要城市坐标、河流和道路路线重新绘制成一张完整 PNG。六边形地形规则保持独立，不再使用地形图片拼接。
+六边形地形规则保持独立，不再使用地形图片拼接。逻辑格仍由 `GridManager` 控制。
 
-## 将领头像提示词
+## V7 历史将领头像提示词
 
 ```text
-虚构的 1939 年代德军职能将领肖像，正面或略微侧面的胸像，严肃克制的历史题材策略游戏美术，冷灰军装与中性军帽，不使用真实人物，不使用旗帜、徽章、政治标志、极端主义符号、文字或水印。适合二战钢铁风格的将领部署界面。
+Neutral historical 2D game commander portrait inspired by the named 1939 campaign commander, waist-up military officer portrait, plain period uniform without political insignia, no swastika, no SS symbols, no flags, no political emblems, no text, no watermark. Style: painterly 2D strategy game portrait, World War II steel command UI style, realistic but not photographic, dark metal command map background, square composition, suitable for a Unity commander card.
 ```
 
-分别生成机动战将领、野战将领和火力支援将领三个职能版本。
+本版本生成海因茨·古德里安、格尔德·冯·伦德施泰特、费多尔·冯·博克和塔德乌什·库特热巴四张中性历史将领头像。
 
 ## 钢铁 UI 底纹提示词
 

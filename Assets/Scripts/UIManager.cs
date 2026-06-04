@@ -180,9 +180,9 @@ public class UIManager : MonoBehaviour
         topRect.anchorMax = new Vector2(1f, 1f);
         topRect.pivot = new Vector2(0.5f, 1f);
         topRect.anchoredPosition = Vector2.zero;
-        topRect.sizeDelta = new Vector2(0f, 86f);
+        topRect.sizeDelta = new Vector2(0f, 74f);
 
-        Text title = CreateText("Operation Title", topBar.transform, "闪击波兰 1939", 27, paper, TextAnchor.MiddleLeft);
+        Text title = CreateText("Operation Title", topBar.transform, "闪击波兰 1939", 23, paper, TextAnchor.MiddleLeft);
         RectTransform titleRect = title.GetComponent<RectTransform>();
         titleRect.anchorMin = new Vector2(0f, 0.5f);
         titleRect.anchorMax = new Vector2(0f, 0.5f);
@@ -190,7 +190,7 @@ public class UIManager : MonoBehaviour
         titleRect.anchoredPosition = new Vector2(24f, 14f);
         titleRect.sizeDelta = new Vector2(280f, 34f);
 
-        Text subtitle = CreateText("Operation Subtitle", topBar.transform, "六边形回合制战棋原型", 14, mutedText, TextAnchor.MiddleLeft);
+        Text subtitle = CreateText("Operation Subtitle", topBar.transform, "六边形回合制战棋原型", 12, mutedText, TextAnchor.MiddleLeft);
         RectTransform subtitleRect = subtitle.GetComponent<RectTransform>();
         subtitleRect.anchorMin = new Vector2(0f, 0.5f);
         subtitleRect.anchorMax = new Vector2(0f, 0.5f);
@@ -198,9 +198,9 @@ public class UIManager : MonoBehaviour
         subtitleRect.anchoredPosition = new Vector2(26f, -16f);
         subtitleRect.sizeDelta = new Vector2(280f, 24f);
 
-        turnText = CreateStatusChip("Round Chip", topBar.transform, "回合 1 / 20", 340f, 0f, 150f);
-        phaseText = CreateStatusChip("Phase Chip", topBar.transform, "玩家回合", 510f, 0f, 150f);
-        objectiveText = CreateStatusChip("Objective Chip", topBar.transform, "目标：占领华沙", 680f, 0f, 350f);
+        turnText = CreateStatusChip("Round Chip", topBar.transform, "回合 1 / 20", 320f, 0f, 136f);
+        phaseText = CreateStatusChip("Phase Chip", topBar.transform, "玩家回合", 472f, 0f, 136f);
+        objectiveText = CreateStatusChip("Objective Chip", topBar.transform, "目标：占领华沙", 624f, 0f, 330f);
 
         endTurnButton = CreateButton("End Turn Button", topBar.transform, "结束回合", true);
         RectTransform buttonRect = endTurnButton.GetComponent<RectTransform>();
@@ -208,7 +208,7 @@ public class UIManager : MonoBehaviour
         buttonRect.anchorMax = new Vector2(1f, 0.5f);
         buttonRect.pivot = new Vector2(1f, 0.5f);
         buttonRect.anchoredPosition = new Vector2(-24f, 0f);
-        buttonRect.sizeDelta = new Vector2(150f, 48f);
+        buttonRect.sizeDelta = new Vector2(138f, 42f);
         endTurnButton.onClick.AddListener(gameManager.EndPlayerTurn);
 
         CreateAccentLine(topBar.transform, brass, false, 3f);
@@ -226,7 +226,7 @@ public class UIManager : MonoBehaviour
 
         CreateAccentLine(panel.transform, brass, true, 4f);
 
-        Text label = CreateText("Panel Label", panel.transform, "UNIT STATUS", 12, brass, TextAnchor.MiddleLeft);
+        Text label = CreateText("Panel Label", panel.transform, "UNIT STATUS", 10, brass, TextAnchor.MiddleLeft);
         RectTransform labelRect = label.GetComponent<RectTransform>();
         labelRect.anchorMin = new Vector2(0f, 1f);
         labelRect.anchorMax = new Vector2(1f, 1f);
@@ -234,7 +234,7 @@ public class UIManager : MonoBehaviour
         labelRect.anchoredPosition = new Vector2(0f, -18f);
         labelRect.sizeDelta = new Vector2(-32f, 22f);
 
-        selectedTitleText = CreateText("Selected Unit Title", panel.transform, "部队情报", 25, paper, TextAnchor.MiddleLeft);
+        selectedTitleText = CreateText("Selected Unit Title", panel.transform, "部队情报", 21, paper, TextAnchor.MiddleLeft);
         RectTransform titleRect = selectedTitleText.GetComponent<RectTransform>();
         titleRect.anchorMin = new Vector2(0f, 1f);
         titleRect.anchorMax = new Vector2(1f, 1f);
@@ -242,7 +242,7 @@ public class UIManager : MonoBehaviour
         titleRect.anchoredPosition = new Vector2(0f, -42f);
         titleRect.sizeDelta = new Vector2(-32f, 38f);
 
-        selectedFactionText = CreateText("Selected Faction", panel.transform, "未选择", 15, mutedText, TextAnchor.MiddleLeft);
+        selectedFactionText = CreateText("Selected Faction", panel.transform, "未选择", 13, mutedText, TextAnchor.MiddleLeft);
         RectTransform factionRect = selectedFactionText.GetComponent<RectTransform>();
         factionRect.anchorMin = new Vector2(0f, 1f);
         factionRect.anchorMax = new Vector2(1f, 1f);
@@ -257,7 +257,7 @@ public class UIManager : MonoBehaviour
         infoRect.offsetMin = new Vector2(16f, 20f);
         infoRect.offsetMax = new Vector2(-16f, -112f);
 
-        selectedUnitText = CreateText("Selected Unit Text", infoBox.transform, "点击德军单位查看状态。", 16, paper, TextAnchor.UpperLeft);
+        selectedUnitText = CreateText("Selected Unit Text", infoBox.transform, "点击德军单位查看状态。", 14, paper, TextAnchor.UpperLeft);
         RectTransform textRect = selectedUnitText.GetComponent<RectTransform>();
         textRect.anchorMin = Vector2.zero;
         textRect.anchorMax = Vector2.one;
@@ -277,7 +277,7 @@ public class UIManager : MonoBehaviour
 
         CreateAccentLine(generalPanel.transform, brass, true, 4f);
 
-        generalTitleText = CreateText("General Title", generalPanel.transform, "部署将领", 25, paper, TextAnchor.MiddleLeft);
+        generalTitleText = CreateText("General Title", generalPanel.transform, "部署将领", 21, paper, TextAnchor.MiddleLeft);
         RectTransform titleRect = generalTitleText.GetComponent<RectTransform>();
         titleRect.anchorMin = new Vector2(0f, 1f);
         titleRect.anchorMax = new Vector2(1f, 1f);
@@ -285,7 +285,7 @@ public class UIManager : MonoBehaviour
         titleRect.anchoredPosition = new Vector2(0f, -18f);
         titleRect.sizeDelta = new Vector2(-34f, 38f);
 
-        generalHintText = CreateText("General Hint", generalPanel.transform, "选择适配兵种的将领，增益会按当前血量比例结算。", 14, mutedText, TextAnchor.MiddleLeft);
+        generalHintText = CreateText("General Hint", generalPanel.transform, "选择适配兵种的将领，增益会按当前血量比例结算。", 12, mutedText, TextAnchor.MiddleLeft);
         RectTransform hintRect = generalHintText.GetComponent<RectTransform>();
         hintRect.anchorMin = new Vector2(0f, 1f);
         hintRect.anchorMax = new Vector2(1f, 1f);
@@ -324,7 +324,7 @@ public class UIManager : MonoBehaviour
 
         CreateAccentLine(resultCard.transform, brass, true, 4f);
 
-        gameOverText = CreateText("Game Over Text", resultCard.transform, string.Empty, 38, paper, TextAnchor.MiddleCenter);
+        gameOverText = CreateText("Game Over Text", resultCard.transform, string.Empty, 32, paper, TextAnchor.MiddleCenter);
         RectTransform textRect = gameOverText.GetComponent<RectTransform>();
         textRect.anchorMin = Vector2.zero;
         textRect.anchorMax = Vector2.one;
@@ -347,7 +347,7 @@ public class UIManager : MonoBehaviour
         Image chipImage = chip.GetComponent<Image>();
         chipImage.color = new Color(0.12f, 0.14f, 0.15f, 0.88f);
 
-        Text text = CreateText("Label", chip.transform, label, 16, paper, TextAnchor.MiddleCenter);
+        Text text = CreateText("Label", chip.transform, label, 14, paper, TextAnchor.MiddleCenter);
         RectTransform textRect = text.GetComponent<RectTransform>();
         textRect.anchorMin = Vector2.zero;
         textRect.anchorMax = Vector2.one;
@@ -418,7 +418,7 @@ public class UIManager : MonoBehaviour
         colors.disabledColor = new Color(0.23f, 0.25f, 0.26f, 0.66f);
         button.colors = colors;
 
-        Text buttonText = CreateText("Label", buttonObject.transform, label, primary ? 18 : 14, paper, TextAnchor.MiddleCenter);
+        Text buttonText = CreateText("Label", buttonObject.transform, label, primary ? 16 : 12, paper, TextAnchor.MiddleCenter);
         RectTransform textRect = buttonText.GetComponent<RectTransform>();
         textRect.anchorMin = Vector2.zero;
         textRect.anchorMax = Vector2.one;
@@ -460,13 +460,13 @@ public class UIManager : MonoBehaviour
             rect.sizeDelta = new Vector2(0f, 92f);
 
             Text labelText = button.GetComponentInChildren<Text>();
-            labelText.fontSize = 14;
+            labelText.fontSize = 12;
             labelText.alignment = TextAnchor.MiddleLeft;
             RectTransform labelRect = labelText.GetComponent<RectTransform>();
             labelRect.offsetMin = new Vector2(92f, 7f);
             labelRect.offsetMax = new Vector2(-12f, -7f);
 
-            CreateGeneralPortrait(button.transform, general.Id);
+            CreateGeneralPortrait(button.transform, general);
             button.interactable = general.IsCompatible(generalTargetUnit);
 
             GeneralDefinition capturedGeneral = general;
@@ -505,9 +505,9 @@ public class UIManager : MonoBehaviour
         }
     }
 
-    private void CreateGeneralPortrait(Transform parent, string generalId)
+    private void CreateGeneralPortrait(Transform parent, GeneralDefinition general)
     {
-        Sprite portraitSprite = LoadResourceSprite("GeneralPortraits/" + generalId);
+        Sprite portraitSprite = LoadResourceSprite(general != null ? general.PortraitResource : string.Empty);
         if (portraitSprite == null)
         {
             return;
